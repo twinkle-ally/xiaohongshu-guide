@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>搭建小红书账号</title>
+  <style>
+    :root {
+      --text: #242933;
+      --muted: #657083;
+      --line: #e8edf3;
+      --soft: #f7f9fc;
+      --green: #20a52a;
+      --red: #ff4f5f;
+      --blue: #3478f6;
+      --warn: #f7b500;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.85;
+    }
+
+    main {
+      width: min(980px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 56px 0 80px;
+    }
+
+    header {
+      margin-bottom: 48px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 48px);
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    section {
+      padding: 34px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 28px;
+      font-size: 30px;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 36px 0 18px;
+      font-size: 24px;
+      line-height: 1.45;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 18px 0;
+      font-size: 20px;
+    }
+
+    .lead {
+      font-size: 21px;
+      font-weight: 650;
+    }
+
+    .label {
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .note {
+      margin-top: 28px;
+      padding: 18px 20px;
+      border-left: 5px solid var(--warn);
+      background: #fff9e8;
+      border-radius: 8px;
+    }
+
+    .note strong {
+      font-weight: 800;
+    }
+
+    .danger {
+      margin: 26px 0;
+      padding: 18px 20px;
+      color: #d83a34;
+      background: #fff1f0;
+      border-left: 5px solid #e33831;
+      border-radius: 8px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .green-title {
+      color: var(--green);
+      font-weight: 850;
+    }
+
+    .step-list {
+      display: grid;
+      gap: 12px;
+      margin: 22px 0 28px;
+      padding: 0;
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .step-list li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 44px;
+      font-size: 20px;
+    }
+
+    .step-list li::before {
+      content: counter(step) ".";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-weight: 800;
+    }
+
+    .bullet-list {
+      display: grid;
+      gap: 22px;
+      margin: 22px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 28px;
+      font-size: 20px;
+    }
+
+    .bullet-list li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 18px;
+      width: 10px;
+      height: 10px;
+      background: var(--blue);
+      border-radius: 50%;
+    }
+
+    .bullet-list strong {
+      font-weight: 800;
+    }
+
+    .keyword-box {
+      padding: 22px 24px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .image-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 28px 0;
+    }
+
+    .phone-demo,
+    .data-demo,
+    .profile-demo {
+      min-height: 220px;
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--muted);
+      background: linear-gradient(180deg, #ffffff, #f5f7fb);
+      border: 1px dashed #cfd8e3;
+      border-radius: 8px;
+      font-size: 17px;
+    }
+
+    .profile-demo {
+      min-height: 360px;
+      margin: 26px 0;
+      background: linear-gradient(180deg, #ffffff, #f1f4f8);
+    }
+
+    .screenshot {
+      margin: 28px 0;
+    }
+
+    .image-row .screenshot {
+      margin: 0;
+    }
+
+    .screenshot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+    }
+
+    .screenshot figcaption {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .recommend-list {
+      display: grid;
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .recommend-item {
+      padding: 18px 20px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 20px;
+    }
+
+    .recommend-item strong {
+      font-weight: 850;
+    }
+
+    .template-box {
+      margin: 18px 0 30px;
+      overflow: hidden;
+      background: #f5f6f8;
+      border: 1px solid #e2e6ec;
+      border-radius: 8px;
+    }
+
+    .template-label {
+      padding: 12px 18px;
+      color: #8a929f;
+      border-bottom: 1px solid #e2e6ec;
+      font-size: 16px;
+    }
+
+    pre {
+      margin: 0;
+      padding: 18px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text);
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    @media (max-width: 720px) {
+      main {
+        width: min(100% - 28px, 980px);
+        padding-top: 34px;
+      }
+
+      h1 {
+        font-size: 34px;
+      }
+
+      h2 {
+        font-size: 26px;
+      }
+
+      h3 {
+        font-size: 22px;
+      }
+
+      p,
+      .step-list li,
+      .bullet-list li,
+      .recommend-item {
+        font-size: 18px;
+      }
+
+      .image-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>02. 搭建小红书账号</h1>
+      <p class="subtitle">按照截图顺序整理：注册账号、养号、积累对标账号与推荐清单。</p>
+    </header>
+
+    <section>
+      <h2>1. 注册账号</h2>
+      <p>新手建议前期就做一个号，基本学会项目流程后，可以考虑多账号、多领域做矩阵测试。</p>
+      <p><span class="label">新号注册：</span>保持一机一卡一号的原则，即准备一个手机号来注册一个新的小红书号，同时不要用这个手机频繁切换别的小红书账号。</p>
+      <p><span class="label">老号转型：</span>可以把之前的笔记进行陆续隐藏，每天隐藏笔记数不要超过 10 篇，确保不要被平台判定为批量操作。并且按照下方教程修改账号包装四件套（头像 + 昵称 + 简介 + 背景图），确定涨粉赛道。</p>
+      <div class="note">
+        <p><strong>注意事项：</strong>在这一步先不用做账号的实名认证，因为一个身份证只能认证一个账号，一旦认证成功，只有注销账号才能解绑。建议等起号成功、账号突破千粉后，再做账号的实名认证。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. 养号</h2>
+      <p><span class="label">新号：</span>前期每天坚持使用这个账号看一些自己喜欢的内容，不一定都刷美妆个护相关的内容。我们既是内容消费者也是内容创作者，你发的内容跟你看的内容互不干扰。</p>
+      <p><span class="label">老号：</span>把过往账号发布的不相干的内容隐藏或者删除，一天最多不要处理超过 10 篇，不然账号容易违规。坚持每天刷小红书，看自己喜欢的内容即可。</p>
+      <p>只要我们的账号本身没有多次违规记录，理论上都可以直接开始发赛道内容，但是要注意日常模仿人刷小红书的动作，避免因为没有实名认证被封禁。</p>
+      <p>可以分时段刷，比如上午刷 15 分钟，下午刷 20 分钟，晚上刷 15 分钟，每天半小时到一小时足够。</p>
+    </section>
+
+    <section>
+      <h2>3. 积累对标账号</h2>
+
+      <h3>3.1 找对标的步骤</h3>
+      <p class="lead">先明确找对标的标准：</p>
+      <ol class="step-list">
+        <li>选择近期涨粉快的</li>
+        <li>选择内容形式你能做得了的</li>
+        <li>选择你需要的后台画像粉丝账号对标</li>
+        <li>选择变现形式非常好的账号</li>
+      </ol>
+      <p class="lead">明确了找对标的标准后，我们带着这个标准，来找对标吧：</p>
+
+      <h3>第一步：关键词搜索定位</h3>
+      <p>在搜索框输入你的赛道关键词（如“油痘肌护肤”），分别点击“综合”和“最多点赞”标签，系统分析排名前 50 的博主账号，从人设、内容形式、数据表现、变现模式四个维度进行初筛。</p>
+      <div class="image-row" aria-label="关键词搜索定位示意图">
+        <figure class="screenshot">
+          <img src="images/screenshot-01.png" alt="搜索框输入油痘肌护肤">
+          <figcaption>搜索框输入“油痘肌护肤”</figcaption>
+        </figure>
+        <figure class="screenshot">
+          <img src="images/screenshot-02.png" alt="筛选综合和最多点赞">
+          <figcaption>筛选“综合”和“最多点赞”</figcaption>
+        </figure>
+      </div>
+
+      <h3>第二步：垂直频道深挖</h3>
+      <p>返回小红书首页，点击顶部导航栏中的垂直频道（如家居、美妆、穿搭等），进入你所属领域的频道页。</p>
+      <p>这里聚合了该赛道下的优质内容与博主，可从中进一步筛选出内容风格、粉丝画像与你目标一致的对标账号。</p>
+      <div class="image-row" aria-label="垂直频道深挖示意图">
+        <figure class="screenshot">
+          <img src="images/screenshot-03.png" alt="首页顶部频道入口">
+          <figcaption>首页顶部频道入口</figcaption>
+        </figure>
+        <figure class="screenshot">
+          <img src="images/screenshot-04.png" alt="我的频道与垂直分类">
+          <figcaption>我的频道与垂直分类</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>3.2 怎么判断对标是否适合你</h2>
+
+      <h3>1. 看博主的人设你能否复制</h3>
+      <ul class="bullet-list">
+        <li><strong>经历背景的真实性：</strong>对方的独特经历你是否真实拥有或能通过努力获取？</li>
+        <li><strong>性格表达的匹配度：</strong>你的真实性格与对方的表达风格是否自然契合？</li>
+        <li><strong>价值观的共鸣度：</strong>对方的生活方式和价值主张你是否真正认同并愿意践行？</li>
+        <li><strong>专业能力的可达性：</strong>对方在垂直领域的专业深度，你能否通过持续学习达到？</li>
+      </ul>
+
+      <h3>2. 看博主的内容形式你能否复制</h3>
+      <ul class="bullet-list">
+        <li><strong>设备场景的落地成本：</strong>你的拍摄设备、布景环境、道具物料能否支撑类似产出？</li>
+        <li><strong>时间精力的投入可行性：</strong>对方的内容生产周期和更新频率，你能否长期维持？</li>
+        <li><strong>创作技能的门槛高度：</strong>拍摄、剪辑、文案等专业技能你现有或能快速掌握？</li>
+        <li><strong>内容形式的可持续性：</strong>这种形式能否让你持续产出至少 3 个月而不枯竭？</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3.3 对标博主推荐清单</h2>
+      <div class="recommend-list">
+        <div class="recommend-item"><strong>随手 po：</strong>露露小甜甜、霸道公主、旺仔小哈哈、小查饿了、城堡里的林黛玉、蒜香公主</div>
+        <figure class="screenshot">
+          <img src="images/screenshot-05.png" alt="随手 po 对标账号数据截图合集">
+          <figcaption>随手 po 对标账号数据截图合集</figcaption>
+        </figure>
+        <div class="recommend-item"><strong>精致手持：</strong>好想吃油炸、晏晏薯条、半颗奶法、超困困困猫、不要芋泥要淤泥</div>
+        <div class="recommend-item"><strong>好物分享 plog：</strong>银河不撒糖、木村白、一个千年猪妖、宇智波佑助、尖叫牛油果</div>
+        <figure class="screenshot">
+          <img src="images/screenshot-06.png" alt="好物分享 plog 对标账号数据截图合集">
+          <figcaption>好物分享 plog 对标账号数据截图合集</figcaption>
+        </figure>
+        <div class="recommend-item"><strong>成分党：</strong>茶水间在逃 Ai（护肤版）、Kiki 叨叨（护肤版）、乐姐啊、钮钴禄（勤更版）、阿舒（护肤版）</div>
+        <div class="recommend-item"><strong>静物：</strong>大眼 monica、大麦子、蓝里雪、李不得、伊万的小土豆</div>
+        <figure class="screenshot">
+          <img src="images/screenshot-07.png" alt="静物对标账号数据截图合集">
+          <figcaption>静物对标账号数据截图合集</figcaption>
+        </figure>
+        <div class="recommend-item"><strong>视频口播：</strong>大妮超爱买、铁头妹妹、玄子多说话、小酥呆呆、小木木（好物分享版）、劝我减肥</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. 包装账号</h2>
+
+      <h3>头像</h3>
+      <p>尽量选择可爱表情包或者是网感美女，做视频口播的账号可以用个人的美照。</p>
+      <p>如果是成分党账号，可以选择抽象表情包或者是个人照片。</p>
+      <figure class="screenshot">
+        <img src="images/screenshot-08.png" alt="头像背景图与账号主页包装示例">
+        <figcaption>头像、背景图与账号主页包装示例</figcaption>
+      </figure>
+
+      <h3>昵称</h3>
+      <p>有辨识度，不要重名太多，最好没有 emoji。可爱年轻女孩会喜欢的昵称名字，后面根据情况加一些后缀，比如油痘肌版、好物分享版、挖宝版、护肤版。</p>
+      <figure class="screenshot">
+        <img src="images/screenshot-09.png" alt="昵称与主页风格包装示例">
+        <figcaption>昵称与主页风格包装示例</figcaption>
+      </figure>
+
+      <h3>简介</h3>
+      <ol class="step-list">
+        <li>跟账号更新的内容有关的经历（配方师、医学生、快消品产品经理）</li>
+        <li>账号的内容分类（分享好物、变美干货、女性成长）</li>
+        <li>个人的邮箱</li>
+        <li>你的消费主张和生活态度（没更新就是破产，贼喜欢买买买一人）</li>
+      </ol>
+      <figure class="screenshot">
+        <img src="images/screenshot-10.png" alt="简介内容分类与消费主张展示示例">
+        <figcaption>简介、内容分类与消费主张展示示例</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>5. 涨粉策略与涨粉笔记</h2>
+
+      <h3>1.1 涨粉策略</h3>
+      <p>涨粉期间我们需要关注的是后台粉丝画像，因为我们做的是好物分享（美妆个护），那么受众群体就是年轻女孩居多。要确保涨粉 80-90% 都是女粉，年龄群体也都在 18-34 岁的区间，同时最好还有美妆的用户兴趣标签。</p>
+
+      <div class="danger">品牌比较介意的画像是：</div>
+      <ol class="step-list">
+        <li>小于 18 岁的粉丝占比太多（无真实购买能力）</li>
+        <li>女粉占比低于 70%（受众性别不匹配）</li>
+        <li>用户兴趣标签第一位为游戏、二次元、美食等等（会让品牌方看出来是转型号）</li>
+      </ol>
+      <p>还有活粉占比、下单粉丝占比、有无掉粉、用户设备分布、用户地域分布等等，也是品牌的考核标准之一，所以不建议大家刷粉。</p>
+      <figure class="screenshot">
+        <img src="images/screenshot-11.png" alt="用户设备分布用户兴趣后台数据">
+        <figcaption>用户设备分布、用户兴趣等后台数据</figcaption>
+      </figure>
+      <figure class="screenshot">
+        <img src="images/screenshot-12.png" alt="性别分布年龄分布后台数据">
+        <figcaption>性别分布、年龄分布等后台数据</figcaption>
+      </figure>
+
+      <h3>什么情况下一个账号才会开始涨粉？</h3>
+      <p>第一，账号有稀缺性，稀缺性由内容稀缺性和人设稀缺性构成。</p>
+      <p>比如大家都是发变美知识，别人都是截图的评论区然后拼图的封面，但是你的笔记封面是设计的更加有排版创意的，且非常有辨识度和垂直性，那么你的账号的涨粉速度一定会优于同行。</p>
+      <p>第二，人设可以穿插到内容和账号简介中，让用户能更好记住你。</p>
+
+      <h3>1.2 涨粉笔记类型</h3>
+      <p>涨粉笔记通常具备三种特征：绝对利他、纯干货、大合集。</p>
+      <p class="danger">下面是常见的 4 种涨粉内容策略，优先推荐大家用前 3 种。</p>
+      <div class="danger">
+        注意：第 4 种女性励志和没有提到的恋爱记录涨粉等方式，容易偏离个护美妆赛道过远。现在小红书平台对涨粉后换皮（改发其他赛道，尤其是商业内容）的行为审查非常严格，有封号风险。
+      </div>
+      <p class="danger">关于换皮风险，你前期涨粉内容如果能和个护美妆赛道的关联程度越高，就越安全；但是太垂直去做美妆个护的内容，就肯定不如审美积累泛流量涨粉快。</p>
+
+      <h3><span class="green-title">1. 审美积累类（外网美图搬运）</span></h3>
+      <p>一般使用的平台是 Instagram（https://www.instagram.com/）和 Pinterest（https://www.pinterest.com/），需要自行配置网络环境。</p>
+      <p>执行力拉满的话，大概 2 周就可以涨粉到 1000。</p>
+      <p>但是这类的账号对审美品味要求比较高，没有审美的人搬运的图片会比较土。</p>
+      <p>所以不喜欢这种风格的素材也不要勉强自己，挑自己喜欢的风格更新也可以。</p>
+      <p>这类的笔记在小红书上叫做审美积累（见下图）。</p>
+      <figure class="screenshot">
+        <img src="images/screenshot-13.png" alt="审美积累类搜索结果与内容样式">
+        <figcaption>审美积累类搜索结果与内容样式</figcaption>
+      </figure>
+
+      <h3><span class="green-title">2. 变美知识类的内容整理</span></h3>
+      <p>这类的内容的细分形式比较多，有备忘录形式、有截图拼图形式、还有草单作图、表情包封面形式，建议大家挑选自己好上手的形式。一般我们会使用的软件：黄油（加图片文字和背景颜色、抠图）、Moldiv（拼图）。</p>
+      <figure class="screenshot">
+        <img src="images/screenshot-14.png" alt="变美知识类账号主页与内容合集">
+        <figcaption>变美知识类账号主页与内容合集</figcaption>
+      </figure>
+      <figure class="screenshot">
+        <img src="images/screenshot-15.png" alt="变美知识类更多账号示例">
+        <figcaption>变美知识类更多账号示例</figcaption>
+      </figure>
+
+      <h3><span class="green-title">3. bot 形式</span></h3>
+      <p>bot 是小红书上的一种账号形式，通过持续输出同一主题系列的内容来快速涨粉，账号非常垂直单一、内容形式和视觉风格统一、专注某个细分领域。</p>
+      <p>这类的账号风格非常垂直，涨粉效果很好，但是一定要敏锐挖掘用户的需求和近期的平台热点。</p>
+      <figure class="screenshot">
+        <img src="images/screenshot-16.png" alt="bot 形式账号主页与统一视觉内容">
+        <figcaption>bot 形式账号主页与统一视觉内容</figcaption>
+      </figure>
+      <figure class="screenshot">
+        <img src="images/screenshot-17.png" alt="bot 形式更多账号示例">
+        <figcaption>bot 形式更多账号示例</figcaption>
+      </figure>
+
+      <h3><span class="green-title">4. 女性励志</span></h3>
+      <p>小红书是一个女性为主的平台，女性成长、情感励志的内容同样可以作为快速涨粉起号的方法。</p>
+      <p>但是同样需要注意，女性成长内容和美妆个护赛道存在粉丝画像的差异，不建议优先使用。</p>
+      <figure class="screenshot">
+        <img src="images/screenshot-18.png" alt="女性成长情感励志类内容样式">
+        <figcaption>女性成长、情感励志类内容样式</figcaption>
+      </figure>
+
+      <h3>2. 制作涨粉笔记</h3>
+      <p>涨粉笔记制作的思路是：找对标二创。</p>
+
+      <h3><span class="green-title">第一步：找高需求词</span></h3>
+      <ol class="step-list">
+        <li>打开小红书，在搜索框输入核心词（如：变美、减肥）。</li>
+        <li>记录搜索页面下方“相关搜索”推荐的前 8-10 个词。</li>
+      </ol>
+      <figure class="screenshot">
+        <img src="images/screenshot-19.png" alt="搜索核心词并记录相关搜索词">
+        <figcaption>搜索核心词并记录相关搜索词</figcaption>
+      </figure>
+
+      <h3><span class="green-title">第二步：找对标账号</span></h3>
+      <ol class="step-list">
+        <li>用上一步找到的词，在搜索结果页搜索爆款笔记内容（点赞 1000+），点进内容发布的账号主页。</li>
+        <li>筛选笔记数发布较少、数据好的账号（均赞 100，多条千赞、万赞爆款最佳）。有条件的也可以用灰豚数据等工具，分析账号的“近期涨粉趋势”和“粉丝画像”。</li>
+        <li>选择 2-3 个数据好、粉丝画像与你目标匹配的账号作为对标。</li>
+      </ol>
+      <figure class="screenshot">
+        <img src="images/screenshot-20.png" alt="筛选爆款笔记与对标账号">
+        <figcaption>筛选爆款笔记与对标账号</figcaption>
+      </figure>
+
+      <h3><span class="green-title">第三步：图片二创</span></h3>
+      <ul class="bullet-list">
+        <li><strong>核心：</strong>只学风格，不照搬版式。</li>
+        <li><strong>推荐工具：</strong>豆包、稿定设计等。不同工具效果略有差异，可以多尝试找到最喜欢的一款。</li>
+      </ul>
+
+      <h3>AI 做图步骤</h3>
+      <p>下面以豆包为例进行实操演示。</p>
+      <ol class="step-list">
+        <li>打开豆包 app，在下方导航栏中选择图片生成。</li>
+        <li>按照需求输入提示词，可以直接在小红书上搜索现成的提示词使用。（搜“bot 封面怎么做”）</li>
+        <li>挑选出最满意的一张图作为你的 bot 封面。</li>
+      </ol>
+      <figure class="screenshot">
+        <img src="images/screenshot-21.png" alt="豆包图片生成入口">
+        <figcaption>豆包图片生成入口</figcaption>
+      </figure>
+      <figure class="screenshot">
+        <img src="images/screenshot-22.png" alt="提示词搜索和生成示例">
+        <figcaption>提示词搜索和生成示例</figcaption>
+      </figure>
+
+      <h3><span class="green-title">小贴士</span></h3>
+      <p><strong>效果不好怎么办？</strong></p>
+      <p>如果生成的图文字模糊或有错误，可以尝试在提示词里更详细地描述字体，比如“清晰锐利的像素字体，无模糊”。</p>
+      <p><strong>想换风格怎么办？</strong></p>
+      <p>把提示词里的“像素艺术”换成“黏土风格”、“3D 卡通”、“扁平插画”等，就可以创作出不同风格的 bot 封面。</p>
+
+      <h3><span class="green-title">提示词模板</span></h3>
+      <p>你可以直接复制以下模板，把“你的 bot 名字”替换成自己的主题就行。</p>
+      <p>模板一：可爱甜心风</p>
+      <div class="template-box">
+        <div class="template-label">Plain Text</div>
+        <pre>8位像素艺术风格标识设计，“你的bot名字”像素未来派笔刷字体采用粉色渐变，搭配像素化爱心、星星和蝴蝶结装饰，整体可爱甜心风。</pre>
+      </div>
+      <p>模板二：清新元气风</p>
+      <div class="template-box">
+        <div class="template-label">Plain Text</div>
+        <pre>8位像素艺术风格标识设计，“你的bot名字”像素未来派笔刷字体采用绿色渐变，搭配像素化小树、爱心和粉嫩装饰，整体清新元气风。</pre>
+      </div>
+      <p>模板三：活力橙色风</p>
+      <div class="template-box">
+        <div class="template-label">Plain Text</div>
+        <pre>8位像素艺术风格标识设计，“你的bot名字”像素未来派笔刷字体采用橙色渐变，搭配像素化星星、爱心和甜酷装饰，整体活力橙色风。</pre>
+      </div>
+
+      <h3><span class="green-title">第四步：文案二创</span></h3>
+      <p>核心：使用 AI 拆解对标结构，进行扩写，最后人工润色。</p>
+
+      <h3>1. 拆解对标文案结构（开头钩子、核心内容、结尾）</h3>
+      <p>你只需要把对标文案发给 AI，并下达清晰的指令，让它一次性输出分析报告。</p>
+      <p>你可以直接复制的指令模板：</p>
+      <div class="template-box">
+        <div class="template-label">Plain Text</div>
+        <pre>请帮我拆解以下小红书文案的结构，并总结成可复用的公式。
+拆解维度需包含：
+1. 开头（如何吸引注意）
+2. 中间（内容如何展开，逻辑是什么）
+3. 结尾（如何引导互动）
+4. 整体的语言风格和人设。
+【请将你要拆解的对标文案粘贴在这里】</pre>
+      </div>
+
+      <h3>2. 用 AI 辅助扩写</h3>
+      <p>理解了结构后，你就可以向 AI 下达非常精准的指令，让它帮你把内容“变多变好”。这里的关键是，只让它做你授权的事。</p>
+      <p>你可以直接复制的指令模板（以护肤为例）：</p>
+      <div class="template-box">
+        <div class="template-label">Plain Text</div>
+        <pre>请帮我扩写以下小红书文案的核心内容部分。
+原内容是“20条护肤建议”，请将它扩写成“30条建议”，并做到：
+1. 改变表述方式，不要和原文重复。
+2. 增加更多具体的产品类型。
+3. 补充一些关于“避雷”或“误区”的内容。
+请直接输出扩写后的文案正文。</pre>
+      </div>
+
+      <h3>3. 人工加入个人真实经验和案例</h3>
+      <p>你需要做这三件事：</p>
+      <ul class="bullet-list">
+        <li><strong>剔除 AI 味：</strong>通读全文，把那些感觉太书面、太正确、不像朋友说的话全部删掉或改写成你的口头禅。</li>
+        <li><strong>加入你的真实经历：</strong>这是最关键的一步。AI 写的是通用模板，你需要用自己的故事让它变得独一无二。比如，AI 写“很多人反馈产品肤感黏腻”，你可以改成“我刚开始用的时候也觉得有点黏，后来发现是用量太多了，减半后肤感刚刚好”。</li>
+        <li><strong>调整节奏和逻辑：</strong>按照你自己的说话习惯，重新调整段落顺序或句子结构，让整个文案读起来更顺畅、更符合你的表达逻辑。</li>
+      </ul>
+
+      <h3>4. 确保原创度（主题、表述、案例均需不同）</h3>
+      <p><strong>注意：</strong></p>
+      <ul class="bullet-list">
+        <li><strong>绝不抄袭：</strong>不复制原版的图片、设计、文案。</li>
+        <li><strong>充分改造：</strong>形式改造 &gt; 30%，内容原创 &gt; 80%。</li>
+        <li><strong>多源参考：</strong>融合多个对标优点，快速形成自己风格。</li>
+      </ul>
+
+      <h3>3. 笔记更新频次</h3>
+      <p>建议每天保证至少 1 条笔记。</p>
+      <p>如果有能力，新号可以一天 2 条笔记，老号可以更新频次在 3-4 条每天。</p>
+      <p>新号前期一天发太多容易被判定为垃圾营销号，所以要控制更新频次。</p>
+    </section>
+  </main>
+</body>
+</html>
